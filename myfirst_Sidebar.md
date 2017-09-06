@@ -1,0 +1,2 @@
+## take a try
+[markdown 操作小指南](https://github.com/seanbefore/Note/wiki/Markdown-%E7%AC%94%E8%AE%B0)
