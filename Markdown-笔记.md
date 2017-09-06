@@ -1,5 +1,8 @@
 # GitHub markDown编辑小笔记
-
+  
+______
+## windows推荐使用[markdownPad](http://www.markdownpad.com/)作为本地编辑器，属于轻便型编辑器
+____
 ## Block元素
 ### 段落和换行  
 写段落时，想换行需要在文字末尾 加两个空格且回车  
