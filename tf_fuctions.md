@@ -1,8 +1,8 @@
 # tf.functions记录  
 
-## [session]()
+## [session](https://github.com/seanbefore/Note/wiki/tf.session)
 
-## [interactiveSession]()
+## [interactiveSession](https://github.com/seanbefore/Note/wiki/tf_interacticeSection)
 
-## [small Functions]()  
+## [small Functions](https://github.com/seanbefore/Note/wiki/small-functions)  
 
