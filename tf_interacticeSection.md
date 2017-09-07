@@ -1,4 +1,4 @@
-##interactiveSession
+## interactiveSession
 
 interactiveSession是一个用在交互式环境中的 session，与常规session唯一的不同是它在构造时将自己置为默认session  
  tf.Tensor.eval 和 tf.Operation.run 将使用这个session运行op；这在交互环境下是便利的，因为它不需要显式地传递session对象来运行op  
