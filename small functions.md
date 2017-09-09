@@ -1,3 +1,65 @@
+## 10 tf.identity
+
+    identity(
+	    input,
+	    name=None
+    )
+输出一个和input内容，shape相同的tensor
+## 9 tf.equal
+
+    equal(
+	    x,
+	    y,
+	    name=None
+    )
+返回（x==y）语句在元素级上的真实值
+
+>
+x: A Tensor. 类型: half, float32, float64, uint8, int8, int16, int32, int64, complex64, quint8, qint8, qint32, string, bool, complex128.  
+y: A Tensor. Must have the same type as x.  
+name: A name for the operation (optional).
+
+## 8 tf.histogram_summary
+`tf.histogram_summary(tag, values, collections=None, name=None)` 用来生成直方图
+
+*  Outputs a Summary protocol buffer with a histogram
+> *  tag: A string Tensor. 0-D. Tag to use for the summary value.  
+* values: A float32 Tensor. Any shape. Values to use to build the histogram.  
+* collections: Optional list of graph collections keys. The new summary op is added to these collections. Defaults to [GraphKeys.SUMMARIES].  
+* name: A name for the operation (optional).
+
+
+
+## 7 tf.scalar_summary
+`tf.scalar_summary(tags, values, collections=None, name=None)`
+
+*  输入的tags和 values必须具有相同的shape（一个tag对应一个value）
+*  为每一对tag和value生成的summary    
+
+    	tags: A 1-D string Tensor. Tags for the summaries.
+	    values: A 1-D float32 or float64 Tensor. Values for the summaries.
+	    collections: Optional list of graph collections keys. The new summary op is added to these collections. Defaults to [GraphKeys.SUMMARIES].
+	    name: A name for the operation (optional).
+
+## 6 tf.summary.scalar
+
+    scalar(
+	    name,
+	    tensor,
+	    collections=None,
+	    family=None
+    )
+
+返回一个Summary协议的buffer，包含有一个单一的标量值
+
+生成的Summary有一个tensor.proto 包含了input tensor
+
+参数：  
+
+* name： 用来生成node，这个名字也同时是TensorBoard中的级名
+* Tensor：包含单个实数值的Tensor
+* collections：  graph 集合 keys 的 op list，新的summary op被加到这些集合中，默认是 [GraphKeys.SUMMARIES]
+* family：可选的，作为前缀，用来控制面板中使用的tab name
 
 ## 5 Graph.name_scope
 	name_scope(name)
@@ -40,6 +102,19 @@
 			      e = tf.constant(50.0, name="e")
 			      assert e.op.name == "e"
 
+`with g.name_scope(...) as scope:`语句获得当前scope的name，在变量`scope`中，这个值可以用来命名一个op：
+
+    inputs = tf.constant(...)
+    with g.name_scope('my_layer') as scope:
+      weights = tf.Variable(..., name="weights")
+      biases = tf.Variable(..., name="biases")
+      affine = tf.matmul(inputs, weights) + biases
+      output = tf.nn.relu(affine, name=scope)
+参数 name 的范式为
+
+    [A-Za-z0-9.][A-Za-z0-9_.\\-/]* (for scopes at the root)
+    [A-Za-z0-9_.\\-/]* (for other scopes)
+
 ## 4 tf.name_scope
 
 别名：`tf.contrib.keras.backend.name_scope`  
@@ -64,7 +139,7 @@ exmple,定义python op my_op：
 	    return foo_op(..., name=scope)
 参数：  
 
-* name: name 传给这个函数的名字参数；
+* name: name 传给这个函数的名字参数；（对于name 的处理详见 graph.name_scope）
 * default_name：默认的name，如果参数为None
 * values: 传给这个op的tensor 参数 
 
