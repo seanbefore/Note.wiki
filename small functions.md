@@ -1,3 +1,60 @@
+## 11 tf.variable
+
+一个variable会在调用run()时维护状态，通过创造Variable实例向graph中添加对象  
+Variable()产生的Variable对象可以像其他Tensor一样被graph中的OP调用
+Variable()构造函数需要初始值，可以是任意类型和值的Tensor，构造后shape和type固定，value可以用一个assign方法设定
+
+
+    import tensorflow as tf  
+	# Create a variable.
+	w = tf.Variable(<initial-value>, name=<optional-name>)
+	
+	# Use the variable in the graph like any Tensor.
+	y = tf.matmul(w, ...another variable or tensor...)
+	
+	# The overloaded operators are available too.
+	z = tf.sigmoid(w + y)
+	
+	# Assign a new value to the variable with `assign()` or a related method.
+	w.assign(w + 1.0)
+	w.assign_add(1.0)
+
+使用Variable前需要初始化，有两种方法：  
+
+	# Launch the graph in a session.
+	with tf.Session() as sess:
+	    # Run the variable initializer.
+	    sess.run(w.initializer)
+	    # ...you now can run ops that use the value of 'w'...
+
+---
+
+	# Add an Op to initialize global variables.
+	init_op = tf.global_variables_initializer()
+	
+	# Launch the graph in a session.
+	with tf.Session() as sess:
+	    # Run the Op that initializes global variables.
+	    sess.run(init_op)
+	    # ...you can now run any Op that uses variable values...
+* Variable的_init_方法  
+
+		_init__(
+		    initial_value=None,
+		    trainable=True,
+		    collections=None,
+		    validate_shape=True,
+		    caching_device=None,
+		    name=None,
+		    variable_def=None,
+		    dtype=None,
+		    expected_shape=None,
+		    import_scope=None,
+		    constraint=None
+		)
+主要几个参数：初始值initial_value，是否可训练trainable，名称name，数据类型dtype  
+[Variable#__init__详细内容](https://www.tensorflow.org/versions/master/api_docs/python/tf/Variable#__init__)
+
 ## 10 tf.identity
 
     identity(
