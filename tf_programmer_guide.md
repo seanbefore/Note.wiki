@@ -7,7 +7,8 @@
 ## [Variables](https://www.github.com/seanbefore/Note/wiki/tfguide_Variables)
 > 细节描述如何展示program中共享的，一直存在（persistent）的状态。
 ## [Graphs and Sessions](https://www.github.com/seanbefore/Note/wiki/tfguide_Graphs&Sessions)
-## []()
+## [Saving and Restoring](https://www.github.com/seanbefore/Note/wiki/tfguide_saving&restoring)
+如何保存和还原Variable和模型
 ## []()
 ## []()
 ## []()
