@@ -1,3 +1,4 @@
+## [#list](https://github.com/seanbefore/Note/wiki/python_list) 
 # Python 零碎笔记
 ## 2 argparse
 用于解析命令行参数和选项，用来代替optparse模块，例：  
