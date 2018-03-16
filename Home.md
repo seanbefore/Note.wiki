@@ -4,3 +4,4 @@ Welcome to the Note wiki!
 ### [tf 开发指南](https://github.com/seanbefore/Note/wiki/tf_programmer_guide)    
 ### [tf functions笔记](https://github.com/seanbefore/Note/wiki/tf_fuctions)  
 ### [python 笔记](https://github.com/seanbefore/Note/wiki/python_note)
+### [设计模式 in java](https://github.com/seanbefore/Note/wiki/JavaDesignPattern)
