@@ -143,6 +143,15 @@ Tensor.eval是最简单的方法：
 	t.eval(feed_dict={p:2.0})  # This will succeed because we're feeding a value
 	                           # to the placeholder.
 
+可以打开一个session后获取tensor的值后在session外使用：
+
+	shape=tf.shape(weights)
+    length=shape[0]
+    with tf.Session().as_default():
+        length=length.eval()
+    for i in range(0,length):
+		...
+
 如果用到队列，在查看任何tensor值前，首先要调用`tf.train.start_queue_runners`
 
 ## 打印Tensors
